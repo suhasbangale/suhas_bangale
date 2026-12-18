@@ -3,5 +3,5 @@
   "private": true,
   "type": "module",
   "description": "bysuhasbangale: photography, cinematography and travel portfolio",
-  "scripts": { "dev": "node scripts/dev.mjs" }
+  "scripts": { "dev": "node scripts/dev.mjs", "stamp": "node scripts/stamp.mjs" }
 }

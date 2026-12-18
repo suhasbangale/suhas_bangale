@@ -39,6 +39,8 @@ npm run dev
 
 Open http://localhost:4173. The admin page at `/admin/` needs no token here and saves to this folder.
 
+After editing files in `assets/css` or `assets/js`, run `npm run stamp` before committing so visitors get the new version straight away.
+
 ## Licence
 
 The code is MIT licensed. The photographs, stills and films are © Suhas Bangale, all rights reserved. The fonts, Poppins and Whisper, are under the SIL Open Font License.

@@ -1,4 +1,4 @@
-import { h, youtubeId, coverUrl, safeUrl, monthYear } from './lib.js';
+import { h, youtubeId, coverUrl, safeUrl, monthYear } from './lib.js?v=mxt1dtbe';
 
 const $ = (id) => document.getElementById(id);
 const alt = (p) => [p.title, p.place].filter(Boolean).join(', ') || 'Photograph';
@@ -124,7 +124,6 @@ try {
   if (!res.ok) throw new Error(`content/site.json: ${res.status}`);
   const data = await res.json();
 
-  showPhotos(data, ALL);
   showFilms(data.films);
   showTravels(data);
   $('about-text').replaceChildren(...data.site.about.split(/\n\s*\n/).map((t) => h('p', {}, t)));
@@ -136,12 +135,13 @@ try {
   const names = [...new Set(data.photos.map((p) => p.category).filter(Boolean))].sort();
   const sections = [['films', 'Films'], ['travel', 'Travel'], ['about', 'About']].filter(([id]) => !$(id).hidden);
   const pick = $('category');
-  let current = ALL;
+  let current = names.includes(data.site.start) ? data.site.start : ALL;
   pick.replaceChildren(
     h('optgroup', { label: 'Photographs' }, [ALL, ...names].map((n) => h('option', { value: n }, n))),
     h('optgroup', { label: 'Go to' }, sections.map(([id, label]) => h('option', { value: `#${id}` }, label))));
-  pick.value = ALL;
+  pick.value = current;
   pick.parentElement.hidden = false;
+  showPhotos(data, current);
   pick.onchange = () => {
     const to = sections.find(([id]) => pick.value === `#${id}`);
     if (to) {

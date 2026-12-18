@@ -1,5 +1,5 @@
-import { h, youtubeId, YT_COVERS, ytCover, coverUrl, safeUrl } from './lib.js';
-import { REPO, LOCAL, setToken, load, publish } from './github.js';
+import { h, youtubeId, YT_COVERS, ytCover, coverUrl, safeUrl } from './lib.js?v=mxt1dtbe';
+import { REPO, LOCAL, setToken, load, publish } from './github.js?v=mxt1dtbe';
 
 const $ = (id) => document.getElementById(id);
 const KEY = 'bysuhasbangale-token';
@@ -193,7 +193,9 @@ const panels = {
     drop.addEventListener('dragover', (e) => { if (e.dataTransfer.types.includes('Files')) { e.preventDefault(); drop.classList.add('over'); } });
     drop.addEventListener('dragleave', () => drop.classList.remove('over'));
     drop.addEventListener('drop', (e) => { if (e.dataTransfer.files.length) { e.preventDefault(); addPhotos(e.dataTransfer.files); } });
-    return [drop, h('div', { class: 'cards' }, data.photos.map((p) => {
+    const names = [...new Set(data.photos.map((p) => p.category).filter(Boolean))].sort();
+    return [drop, h('div', { class: 'add' }, field(data.site, 'start', 'Category shown first on the site', { options: [['', 'All'], ...names.map((n) => [n, n])] })),
+      h('div', { class: 'cards' }, data.photos.map((p) => {
       const opens = data.site.opening === p.id;
       return card(data.photos, p, imgSrc(p.thumb || p.src), [
         field(p, 'title', 'Title'), field(p, 'place', 'Place'), field(p, 'category', 'Category', { list: 'categories' }),
