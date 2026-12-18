@@ -1,0 +1,7 @@
+{
+  "name": "suhas_bangale",
+  "private": true,
+  "type": "module",
+  "description": "bysuhasbangale: photography, cinematography and travel portfolio",
+  "scripts": { "dev": "node scripts/dev.mjs" }
+}

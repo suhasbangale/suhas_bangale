@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- Only this site's own code may run here, and the token can only ever travel to api.github.com. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data: https://i.ytimg.com; connect-src 'self' https://api.github.com https://www.youtube.com; base-uri 'self'; form-action 'none'">
+<title>Admin, bysuhasbangale</title>
+<base href="../">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+<script type="module" src="assets/js/admin.js"></script>
+</head>
+<body>
+<header><a class="wordmark" href="./">bysuhasbangale</a><button class="box" id="signout" hidden>Sign out</button></header>
+
+<main id="signin" hidden>
+  <h1>Sign in</h1>
+  <p>This page saves straight to your GitHub repository, so it needs a GitHub access token. You create it once.</p>
+  <ol>
+    <li><a id="token-link" target="_blank" rel="noopener">Open GitHub's new token page</a>.</li>
+    <li>Under Repository access, choose Only select repositories, then <strong id="repo-name"></strong>.</li>
+    <li>Under Permissions, add Contents and set it to Read and write.</li>
+    <li>Generate the token, copy it and paste it below.</li>
+  </ol>
+  <form id="signin-form">
+    <label for="token">GitHub token</label>
+    <input id="token" type="password" autocomplete="off" spellcheck="false" required>
+    <label class="check"><input type="checkbox" id="remember"> Stay signed in on this device. Leave this off on a shared computer.</label>
+    <button class="box" id="signin-button">Sign in</button>
+    <p class="error" id="signin-error" role="alert"></p>
+  </form>
+</main>
+
+<main id="editor" hidden>
+  <div class="tabs" id="tabs">
+    <button data-tab="photos">Photographs</button><button data-tab="films">Films</button><button data-tab="travels">Travel</button><button data-tab="site">About</button>
+  </div>
+  <div id="panel"></div>
+</main>
+
+<datalist id="categories"></datalist>
+<div class="publish" id="publish-bar" hidden>
+  <p id="status" role="status"></p>
+  <div><button class="box quiet" id="discard">Discard</button><button class="box solid" id="publish">Publish</button></div>
+</div>
+</body>
+</html>

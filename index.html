@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>bysuhasbangale</title>
+<meta name="description" content="Photography, cinematography and motorcycle travel films by Suhas Bangale, from Maharashtra, India.">
+<meta name="theme-color" content="#18191b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="bysuhasbangale">
+<meta property="og:description" content="Photography, cinematography and travel by Suhas Bangale.">
+<meta property="og:url" content="https://suhasbangale.github.io/suhas_bangale/">
+<meta property="og:image" content="https://suhasbangale.github.io/suhas_bangale/media/stills/naneghat-alone.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://suhasbangale.github.io/suhas_bangale/">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/whisper-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="modulepreload" href="assets/js/lib.js">
+<script type="module" src="assets/js/site.js"></script>
+</head>
+<body>
+<a class="skip box" href="#photographs">Skip to photographs</a>
+<header>
+  <ul><li><a href="#photographs">Photographs</a></li><li><a href="#films">Films</a></li></ul>
+  <a class="wordmark" href="./">bysuhasbangale</a>
+  <ul><li><a href="#travel">Travel</a></li><li><a href="#about">About</a></li></ul>
+</header>
+<main>
+  <h1 class="sr">Photography, cinematography and travel by Suhas Bangale</h1>
+  <section id="photographs" aria-label="Photographs">
+    <div class="filter" hidden><label class="sr" for="category">Show photographs from</label><select class="box" id="category"></select></div>
+    <div id="gallery"><noscript><p class="wall first">This portfolio needs JavaScript to show its photographs. The films are also at <a href="https://www.youtube.com/@bysuhasbangale">youtube.com/@bysuhasbangale</a>.</p></noscript></div>
+  </section>
+  <section id="films"><h2>Films</h2><div class="reel" id="reel"></div><div class="shorts" id="shorts" tabindex="0" role="region" aria-label="Short films"></div></section>
+  <section id="travel"><h2>Travel</h2><div id="stops"></div></section>
+  <section id="about"><h2>About</h2><div class="about"><div id="about-text"></div><ul id="links"></ul></div></section>
+</main>
+<footer><a class="wordmark" href="#photographs">bysuhasbangale</a><span id="copyright">© Suhas Bangale</span></footer>
+<dialog id="viewer" aria-label="Photograph">
+  <div class="stage"><img id="viewer-img" alt="" draggable="false"></div>
+  <div class="bar"><figure><figcaption id="viewer-cap" aria-live="polite"></figcaption></figure>
+    <div><button class="box" id="prev">Previous</button><button class="box" id="next">Next</button><button class="box" id="close">Close</button></div></div>
+</dialog>
+</body>
+</html>
