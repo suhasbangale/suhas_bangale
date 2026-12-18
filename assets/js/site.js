@@ -45,7 +45,7 @@ function showPhotos(data, category) {
   const order = first ? [first, ...rest] : rest;
   const open = (p) => view(order, order.indexOf(p));
   const parts = [];
-  if (first) parts.push(lit(h('figure', { class: 'opening' },
+  if (first) parts.push(lit(h('figure', { class: 'opening', vars: { '--focus': { left: '5%', right: '95%' }[first.focus] || '50%' } },
     h('button', { type: 'button', 'aria-label': `View ${alt(first)}`, onclick: () => open(first) }, photoImg(first, '100vw', true)),
     caption(first)), first.tone));
   if (rest.length) parts.push(h('div', { class: `wall${first ? '' : ' first'}` }, hang(rest, open)));

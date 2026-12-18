@@ -15,7 +15,7 @@ header li a:hover,header li a[aria-current]{color:#fff}
 .filter{position:absolute;inset:0 0 110px;z-index:6;padding-left:var(--gutter);pointer-events:none}
 .filter select{position:sticky;top:118px;margin-top:34px;pointer-events:auto}
 .opening button{display:block;width:100%;overflow:hidden;cursor:zoom-in}
-.opening img{width:100%;height:auto;aspect-ratio:2.35;object-fit:cover;max-height:calc(100svh - 130px);animation:projector 1.5s cubic-bezier(.7,0,.15,1) both}
+.opening img{width:100%;height:auto;aspect-ratio:2.35;object-fit:cover;object-position:var(--focus,50%) 50%;max-height:calc(100svh - 130px);animation:projector 1.5s cubic-bezier(.7,0,.15,1) both}
 @keyframes projector{from{clip-path:inset(49.8% 0);transform:scale(1.04)}to{clip-path:inset(0);transform:none}}
 figcaption{display:flex;flex-wrap:wrap;gap:0 12px;padding-top:12px;font-size:14px}
 figcaption span{color:var(--soft)}

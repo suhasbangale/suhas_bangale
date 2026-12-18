@@ -145,7 +145,7 @@ function card(list, item, image, fields, extra = []) {
   const i = list.indexOf(item);
   const move = (to) => { list.splice(i, 1); list.splice(to, 0, item); render(); };
   const img = h('img', { src: image || 'assets/icon.svg', alt: '', draggable: true, title: 'Drag to reorder', loading: 'lazy' });
-  const el = h('article', { class: 'card' }, img, h('div', { class: 'fields' }, fields),
+  const el = h('article', { class: 'card' }, img, h('div', { class: 'fields' }, fields.filter(Boolean)),
     h('div', { class: 'actions' }, extra,
       h('button', { class: 'box quiet', onclick: () => move(i - 1), disabled: i === 0 }, 'Move up'),
       h('button', { class: 'box quiet', onclick: () => move(i + 1), disabled: i === list.length - 1 }, 'Move down'),
@@ -208,6 +208,7 @@ const panels = {
       const opens = data.site.opening === p.id;
       return card(data.photos, p, imgSrc(p.thumb || p.src), [
         field(p, 'title', 'Title'), field(p, 'place', 'Place'), field(p, 'category', 'Category', { list: 'categories' }),
+        opens && field(p, 'focus', 'Keep in view on phones', { options: [['', 'Centre'], ['left', 'Left side'], ['right', 'Right side']] }),
       ], [h('button', { class: `box ${opens ? 'solid' : 'quiet'}`, 'aria-pressed': String(opens), onclick: () => { data.site.opening = p.id; render(); } }, opens ? 'Opening photo' : 'Set as opening')]);
     }))];
   },

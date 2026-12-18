@@ -11,7 +11,7 @@
     ]
   },
   "photos": [
-    { "id": "naneghat-alone", "src": "media/stills/naneghat-alone.jpg", "w": 1280, "h": 544, "tone": "#97c6cf", "title": "Alone in the cloud", "place": "Naneghat", "category": "Landscape" },
+    { "id": "naneghat-alone", "src": "media/stills/naneghat-alone.jpg", "w": 1280, "h": 544, "tone": "#97c6cf", "title": "Alone in the cloud", "focus": "left", "place": "Naneghat", "category": "Landscape" },
     { "id": "rain-on-glass", "src": "media/stills/rain-on-glass.jpg", "w": 1280, "h": 720, "tone": "#515758", "title": "Rain on glass", "place": "", "category": "Abstract" },
     { "id": "waterfall", "src": "media/stills/waterfall.jpg", "w": 400, "h": 720, "tone": "#46505f", "title": "Falling water", "place": "", "category": "Landscape" },
     { "id": "valley", "src": "media/stills/valley.jpg", "w": 400, "h": 720, "tone": "#678199", "title": "Green mountains", "place": "", "category": "Landscape" },
