@@ -1,30 +1,32 @@
 @font-face{font-family:Whisper;src:url(../fonts/whisper-400-latin.woff2) format("woff2");font-display:block}
-@font-face{font-family:Poppins;font-weight:300;src:url(../fonts/poppins-300-latin.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Poppins;font-weight:400;src:url(../fonts/poppins-400-latin.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Poppins;font-weight:500;src:url(../fonts/poppins-500-latin.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Poppins;font-weight:300;src:url(../fonts/poppins-300-devanagari.woff2) format("woff2");font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A8E0-A8FF}
+@font-face{font-family:Archivo;font-weight:400 800;font-stretch:62% 125%;src:url(../fonts/archivo-latin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;font-weight:400 600;src:url(../fonts/inter-latin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Geist Mono";font-weight:400 700;src:url(../fonts/geist-mono-latin.woff2) format("woff2");font-display:swap}
+/* Poppins is only here for titles written in Marathi or Hindi. */
 @font-face{font-family:Poppins;font-weight:400;src:url(../fonts/poppins-400-devanagari.woff2) format("woff2");font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A8E0-A8FF}
-@font-face{font-family:Poppins;font-weight:500;src:url(../fonts/poppins-500-devanagari.woff2) format("woff2");font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A8E0-A8FF}
+@font-face{font-family:Poppins;font-weight:500 800;src:url(../fonts/poppins-500-devanagari.woff2) format("woff2");font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A8E0-A8FF}
 
-:root{color-scheme:dark;--room:#18191a;--soft:rgb(255 255 255/.76);--line:rgb(255 255 255/.2);--gutter:max(5.73vw,18px)}
+/* --neon is the one accent colour, --glow the same colour as light. */
+:root{color-scheme:dark;--neon:#ff1f3d;--glow:rgb(255 31 61/.5);--ink:#0b0b0c;--room:#121316;--text:#f2f1ee;--soft:rgb(242 241 238/.66);--line:rgb(242 241 238/.13);--edge:rgb(242 241 238/.3);--gutter:clamp(16px,3vw,48px);
+  --sans:Inter,Poppins,system-ui,sans-serif;--wide:Archivo,Poppins,"Arial Black",sans-serif;--mono:"Geist Mono",Poppins,ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--room);color:#fff;font:400 16px/1.6 Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:var(--room);color:var(--text);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit}
 h1,h2,h3,p,figure,ul{margin:0;padding:0}
+h1,h2,h3{font-family:var(--wide);font-weight:640;font-stretch:118%;color:#fff;text-wrap:balance}
 ul{list-style:none}
 button,input,select,textarea{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;cursor:pointer}
-:focus-visible{outline:2px solid #fff;outline-offset:4px}
-.wordmark{font:400 38px/1.1 Whisper,"Segoe Script",cursive;text-decoration:none;white-space:nowrap}
+::selection{background:var(--neon);color:var(--ink)}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.wordmark{font:400 32px/1 Whisper,"Segoe Script",cursive;color:#fff;text-decoration:none;white-space:nowrap}
 
-/* The outlined box: every control on the site is this one shape. */
-.box{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:36px;padding:0 10px;border:2px solid #fff;border-radius:6px;background:transparent;font-weight:500;font-size:15px;line-height:1;text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s}
-.box:hover{background:#fff;color:#18191a}
+/* Square, monospaced buttons. .solid is the main action. */
+.box{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border:1px solid var(--edge);background:var(--room);font:700 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,box-shadow .2s}
+.box:hover{border-color:var(--neon);color:var(--neon)}
 .box:disabled{opacity:.4;pointer-events:none}
-select.box{appearance:none;field-sizing:content;max-width:70vw;padding-right:33px;background:var(--room) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='6' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1l5.2 3.500q.8.500 1.600 0L13 1' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 7px center}
-select.box:hover{background-color:var(--room);color:#fff}
-select.box option{background:#18191a;color:#fff}
-@media(pointer:coarse){.box{min-height:44px;padding-inline:14px}select.box{padding-right:40px;font-size:16px}}
+.box.solid{background:var(--neon);border-color:var(--neon);color:var(--ink)}
+.box.solid:hover{color:var(--ink);box-shadow:0 0 32px var(--glow)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 [hidden]{display:none!important}

@@ -1,5 +1,5 @@
-import { h, youtubeId, YT_COVERS, ytCover, coverUrl, safeUrl } from './lib.js?v=mxt1dtbe';
-import { REPO, LOCAL, setToken, load, publish } from './github.js?v=mxt1dtbe';
+import { h, youtubeId, YT_COVERS, ytCover, coverUrl, safeUrl } from './lib.js?v=mxt5zjun';
+import { REPO, LOCAL, setToken, load, publish } from './github.js?v=mxt5zjun';
 
 const $ = (id) => document.getElementById(id);
 const KEY = 'bysuhasbangale-token';

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>bysuhasbangale</title>
 <meta name="description" content="Photography, cinematography and motorcycle travel films by Suhas Bangale, from Maharashtra, India.">
-<meta name="theme-color" content="#18191a">
+<meta name="theme-color" content="#121316">
 <meta property="og:type" content="website">
 <meta property="og:title" content="bysuhasbangale">
 <meta property="og:description" content="Photography, cinematography and travel by Suhas Bangale.">
@@ -14,30 +14,62 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://suhasbangale.github.io/suhas_bangale/">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/whisper-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/base.css?v=mxt1dtbe">
-<link rel="stylesheet" href="assets/css/site.css?v=mxt1dtbe">
-<link rel="modulepreload" href="assets/js/lib.js?v=mxt1dtbe">
-<script type="module" src="assets/js/site.js?v=mxt1dtbe"></script>
+<link rel="stylesheet" href="assets/css/base.css?v=mxt5zjun">
+<link rel="stylesheet" href="assets/css/site.css?v=mxt5zjun">
+<link rel="modulepreload" href="assets/js/lib.js?v=mxt5zjun">
+<script type="module" src="assets/js/site.js?v=mxt5zjun"></script>
 </head>
 <body>
-<a class="skip box" href="#photographs">Skip to photographs</a>
-<header><a class="wordmark" href="./">bysuhasbangale</a></header>
+<a class="skip box solid" href="#photographs">Skip to photographs</a>
+<header>
+  <a class="wordmark" href="#top">bysuhasbangale</a>
+  <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <div id="sections"><a href="#photographs">Photographs</a><a href="#films">Films</a><a href="#travel">Travel</a><a href="#about">About</a></div>
+    <div id="social"></div>
+  </nav>
+</header>
 <main>
-  <h1 class="sr">Photography, cinematography and travel by Suhas Bangale</h1>
-  <section id="photographs" aria-label="Photographs">
-    <div class="filter" hidden><label class="sr" for="category">Choose photographs or go to a section</label><select class="box" id="category"></select></div>
-    <div id="gallery"><noscript><p class="wall first">This portfolio needs JavaScript to show its photographs. The films are also at <a href="https://www.youtube.com/@bysuhasbangale">youtube.com/@bysuhasbangale</a>.</p></noscript></div>
+  <section class="hero" id="top">
+    <div class="sky" id="sky" aria-hidden="true"></div>
+    <div>
+      <h1>Suhas Bangale</h1>
+      <p class="line">Photography, film and <em>travel</em>.</p>
+      <p class="lead" id="lead"></p>
+      <div class="go"><a class="box solid" href="#photographs">View photographs</a><a class="box" href="#films">Watch films</a></div>
+      <p class="mono" id="counts"></p>
+    </div>
   </section>
-  <section id="films"><h2>Films</h2><div class="reel" id="reel"></div><div class="shorts" id="shorts" tabindex="0" role="region" aria-label="Short films"></div></section>
-  <section id="travel"><h2>Travel</h2><div id="stops"></div></section>
-  <section id="about"><h2>About</h2><div class="about"><div id="about-text"></div><ul id="links"></ul></div></section>
+  <div id="opening"></div>
+  <section id="photographs" class="frame">
+    <div class="strip"><span>01 / Photographs</span><div id="filter" role="group" aria-label="Choose a category"></div></div>
+    <h2>Quiet <em>frames</em>.</h2>
+    <div id="gallery"><noscript><p class="empty">This portfolio needs JavaScript to show its photographs. The films are also at <a href="https://www.youtube.com/@bysuhasbangale">youtube.com/@bysuhasbangale</a>.</p></noscript></div>
+  </section>
+  <section id="films" class="frame">
+    <div class="strip"><span>02 / Films</span></div>
+    <h2>Stories in <em>motion</em>.</h2>
+    <div class="reel" id="reel"></div><div class="shorts" id="shorts" tabindex="0" role="region" aria-label="Short films"></div>
+  </section>
+  <section id="travel" class="frame">
+    <div class="strip"><span>03 / Travel</span></div>
+    <h2>Miles on <em>two wheels</em>.</h2>
+    <div id="stops"></div>
+  </section>
+  <section id="about" class="frame">
+    <div class="strip"><span>04 / About</span></div>
+    <h2>Behind the <em>camera</em>.</h2>
+    <div class="about"><div id="about-text"></div><ul id="links"></ul></div>
+  </section>
 </main>
-<footer><a class="wordmark" href="#photographs">bysuhasbangale</a><span id="copyright">© Suhas Bangale</span></footer>
+<footer class="frame"><a class="wordmark" href="#top">bysuhasbangale</a><span class="mono" id="copyright">© Suhas Bangale</span></footer>
+<nav class="rail" id="rail" aria-label="Sections"><i></i><ul><li><a href="#top">Start</a></li><li><a href="#photographs">Photographs</a></li><li><a href="#films">Films</a></li><li><a href="#travel">Travel</a></li><li><a href="#about">About</a></li></ul></nav>
 <dialog id="viewer" aria-label="Photograph">
   <div class="stage"><img id="viewer-img" alt="" draggable="false"></div>
   <div class="bar"><figure><figcaption id="viewer-cap" aria-live="polite"></figcaption></figure>
-    <div><button class="box" id="prev">Previous</button><button class="box" id="next">Next</button><button class="box" id="close">Close</button></div></div>
+    <div><button id="prev">Previous</button><button id="next">Next</button><button id="close">Close</button></div></div>
 </dialog>
 </body>
 </html>
