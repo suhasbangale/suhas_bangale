@@ -40,8 +40,6 @@ export function safeUrl(u) {
   } catch { return null; }
 }
 
-export const safeTone = (t) => (/^#[0-9a-f]{6}$/i.test(t || '') ? t : '#18191b');
-
 /** Dates are stored as YYYY-MM-DD and shown as "Aug 2026", with no time zone shift. */
 export function monthYear(d) {
   const m = /^(\d{4})-(\d\d)/.exec(d || '');

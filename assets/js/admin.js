@@ -66,17 +66,6 @@ async function toBlob(bitmap, longest, quality) {
   if (!blob) throw new Error('could not be resized');
   return { blob, w: c.width, h: c.height, ext: blob.type === 'image/webp' ? 'webp' : 'jpg' };
 }
-function averageTone(source) {
-  const c = h('canvas', { width: 8, height: 8 });
-  const ctx = c.getContext('2d', { willReadFrequently: true });
-  ctx.drawImage(source, 0, 0, 8, 8);
-  const px = ctx.getImageData(0, 0, 8, 8).data;
-  return `#${[0, 1, 2].map((o) => {
-    let s = 0;
-    for (let i = o; i < px.length; i += 4) s += px[i];
-    return Math.round(s / 64).toString(16).padStart(2, '0');
-  }).join('')}`;
-}
 function hold(path, blob) {
   const url = URL.createObjectURL(blob);
   pending.set(path, blob);
@@ -87,7 +76,7 @@ async function importPhoto(file) {
   const id = uid(file.name);
   const full = await toBlob(bitmap, SIZES.full, 0.86);
   const thumb = await toBlob(bitmap, SIZES.thumb, 0.8);
-  const photo = { id, src: `media/photos/${id}.${full.ext}`, thumb: `media/photos/${id}-small.${thumb.ext}`, tw: thumb.w, w: full.w, h: full.h, tone: averageTone(bitmap), title: '', place: '', category: '' };
+  const photo = { id, src: `media/photos/${id}.${full.ext}`, thumb: `media/photos/${id}-small.${thumb.ext}`, tw: thumb.w, w: full.w, h: full.h, title: '', place: '', category: '' };
   bitmap.close();
   hold(photo.src, full.blob);
   hold(photo.thumb, thumb.blob);
@@ -125,7 +114,7 @@ async function newVideo(input) {
   const shape = input.includes('/shorts/') ? 'tall' : 'wide';
   const best = shape === 'tall' ? 'oardefault' : 'maxresdefault';
   const [title, found] = await Promise.all([videoTitle(id), exists(ytCover(id, best))]);
-  return { id: uid(title || id), youtube: id, title: title || 'Untitled', date: '', cover: found ? best : 'hqdefault', shape, tone: '#18191b' };
+  return { id: uid(title || id), youtube: id, title: title || 'Untitled', date: '', cover: found ? best : 'hqdefault', shape };
 }
 
 /* ---------- Form pieces ---------- */
@@ -178,7 +167,7 @@ function coverPicker(item) {
     Promise.all(YT_COVERS.map(async (n) => (await exists(ytCover(item.youtube, n))) && n))
       .then((found) => { const ok = found.filter(Boolean); draw([...own, ...(ok.length > 1 ? ok.filter((n) => n !== 'hqdefault' || item.cover === n) : ok)]); });
   }
-  const pick = h('select', { onchange: (e) => { if (e.target.value) { const p = data.photos.find((x) => x.id === e.target.value); item.cover = p.src; item.tone = p.tone; render(); } } },
+  const pick = h('select', { onchange: (e) => { if (e.target.value) { const p = data.photos.find((x) => x.id === e.target.value); item.cover = p.src; render(); } } },
     h('option', { value: '' }, 'Choose from photographs'), data.photos.map((p) => h('option', { value: p.id }, p.title || p.id)));
   return [h('div', { class: 'full' }, h('label', {}, 'Cover'), box), h('label', { class: 'full' }, 'Or use a photograph as the cover', pick)];
 }
@@ -221,7 +210,7 @@ const panels = {
         field(f, 'note', 'Short note', { full: true }), ...coverPicker(f)])))];
   },
   travels() {
-    const blank = () => { data.travels.unshift({ id: uid('journey'), title: 'New journey', place: '', date: '', youtube: '', cover: '', text: '', photos: [], tone: '#18191b' }); render(); };
+    const blank = () => { data.travels.unshift({ id: uid('journey'), title: 'New journey', place: '', date: '', youtube: '', cover: '', text: '', photos: [] }); render(); };
     return [...videoAdder('Add journey', ({ shape, ...v }) => data.travels.unshift({ ...v, place: '', text: '', photos: [] })),
       h('p', { class: 'note' }, 'A journey can also be photographs and words only. ', h('button', { class: 'box quiet', onclick: blank }, 'Add one without a video')),
       h('div', { class: 'cards' }, data.travels.map((t) => card(data.travels, t, imgSrc(coverUrl(t)), [

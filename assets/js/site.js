@@ -1,4 +1,4 @@
-import { h, youtubeId, coverUrl, safeUrl, safeTone, monthYear } from './lib.js';
+import { h, youtubeId, coverUrl, safeUrl, monthYear } from './lib.js';
 
 const $ = (id) => document.getElementById(id);
 const alt = (p) => [p.title, p.place].filter(Boolean).join(', ') || 'Photograph';
@@ -11,16 +11,8 @@ const photoImg = (p, sizes, eager) => h('img', {
 });
 const caption = (p) => h('figcaption', {}, p.title || null, p.place ? h('span', {}, p.place) : null);
 
-/* ---------- The room takes on the light of whatever is on screen ---------- */
-const light = new IntersectionObserver((entries) => {
-  for (const e of entries) if (e.isIntersecting) {
-    document.documentElement.style.setProperty('--room', `color-mix(in srgb, #18191b 80%, ${e.target.dataset.tone})`);
-  }
-}, { rootMargin: '-49% 0px -49% 0px' });
-function lit(el, tone) { el.dataset.tone = safeTone(tone); light.observe(el); return el; }
-
 /* ---------- Photographs ---------- */
-const ALL = 'All photographs';
+const ALL = 'All';
 
 /** Hang photos in rows of 1, 2, 3, 2. Each row shares one height and nothing is cropped. */
 function hang(photos, open) {
@@ -30,9 +22,9 @@ function hang(photos, open) {
     const sum = group.reduce((s, p) => s + p.w / p.h, 0);
     const tall = group.length === 2 && group.every((p) => p.h > p.w);
     rows.push(h('div', { class: `row${group.length === 1 ? ' solo' : ''}${tall ? ' tall' : ''}`, vars: { '--sum': sum } },
-      group.map((p) => lit(h('figure', { class: p.h > p.w ? 'p' : null, vars: { '--r': p.w / p.h } },
+      group.map((p) => h('figure', { class: p.h > p.w ? 'p' : null, vars: { '--r': p.w / p.h } },
         h('button', { type: 'button', 'aria-label': `View ${alt(p)}`, onclick: () => open(p) },
-          photoImg(p, `(max-width:800px) 100vw, ${Math.round(88 * (p.w / p.h) / sum)}vw`)), caption(p)), p.tone))));
+          photoImg(p, `(max-width:800px) 100vw, ${Math.round(88 * (p.w / p.h) / sum)}vw`)), caption(p)))));
   }
   return rows;
 }
@@ -45,9 +37,9 @@ function showPhotos(data, category) {
   const order = first ? [first, ...rest] : rest;
   const open = (p) => view(order, order.indexOf(p));
   const parts = [];
-  if (first) parts.push(lit(h('figure', { class: 'opening', vars: { '--focus': { left: '5%', right: '95%' }[first.focus] || '50%' } },
+  if (first) parts.push(h('figure', { class: 'opening', vars: { '--focus': { left: '5%', right: '95%' }[first.focus] || '50%' } },
     h('button', { type: 'button', 'aria-label': `View ${alt(first)}`, onclick: () => open(first) }, photoImg(first, '100vw', true)),
-    caption(first)), first.tone));
+    caption(first)));
   if (rest.length) parts.push(h('div', { class: `wall${first ? '' : ' first'}` }, hang(rest, open)));
   if (!order.length) parts.push(h('p', { class: 'wall empty' }, 'Photographs are on their way.'));
   $('gallery').replaceChildren(...parts);
@@ -98,15 +90,15 @@ function screen(item) {
   };
   return btn;
 }
-const film = (f) => lit(h('article', { class: `film ${f.shape === 'tall' ? '' : 'wide'}` }, screen(f),
-  h('div', { class: 'text' }, h('h3', {}, f.title), h('p', {}, [f.note, monthYear(f.date)].filter(Boolean).join(' ')))), f.tone);
+const film = (f) => h('article', { class: `film ${f.shape === 'tall' ? '' : 'wide'}` }, screen(f),
+  h('div', { class: 'text' }, h('h3', {}, f.title), h('p', {}, [f.note, monthYear(f.date)].filter(Boolean).join(' '))));
 
 function showFilms(films) {
   for (const [id, list] of [['reel', films.filter((f) => f.shape !== 'tall')], ['shorts', films.filter((f) => f.shape === 'tall')]]) {
     $(id).replaceChildren(...list.map(film));
     $(id).hidden = !list.length;
   }
-  hideIf('films', !films.length);
+  $('films').hidden = !films.length;
 }
 
 /* ---------- Travel ---------- */
@@ -114,21 +106,16 @@ function showTravels(data) {
   $('stops').replaceChildren(...data.travels.map((t, i) => {
     const photos = (t.photos || []).map((id) => data.photos.find((p) => p.id === id)).filter(Boolean);
     const cover = coverUrl(t) || photos[0]?.src;
-    return lit(h('details', { class: 'stop', name: 'travel', open: i === 0 },
+    return h('details', { class: 'stop', name: 'travel', open: i === 0 },
       h('summary', {},
         h('div', {}, h('h3', {}, t.title), h('p', {}, [t.place, monthYear(t.date)].filter(Boolean).join(', '))),
         cover ? h('img', { src: cover, alt: '', loading: 'lazy' }) : null),
       h('div', { class: 'inside' },
         coverUrl(t) ? h('div', { class: 'film' }, screen(t)) : null,
         t.text ? h('p', {}, t.text) : null,
-        photos.length ? hang(photos, (p) => view(photos, photos.indexOf(p))) : null)), t.tone);
+        photos.length ? hang(photos, (p) => view(photos, photos.indexOf(p))) : null));
   }));
-  hideIf('travel', !data.travels.length);
-}
-
-function hideIf(id, empty) {
-  $(id).hidden = empty;
-  document.querySelector(`header a[href="#${id}"]`).parentElement.hidden = empty;
+  $('travel').hidden = !data.travels.length;
 }
 
 /* ---------- Start ---------- */
@@ -136,15 +123,6 @@ try {
   const res = await fetch('content/site.json', { cache: 'no-cache' });
   if (!res.ok) throw new Error(`content/site.json: ${res.status}`);
   const data = await res.json();
-
-  const names = [...new Set(data.photos.map((p) => p.category).filter(Boolean))].sort();
-  const pick = $('category');
-  pick.replaceChildren(...[ALL, ...names].map((n) => h('option', { value: n }, n)));
-  pick.parentElement.hidden = names.length < 2;
-  pick.onchange = () => {
-    showPhotos(data, pick.value);
-    if (scrollY > innerHeight * 0.3) $('photographs').scrollIntoView();
-  };
 
   showPhotos(data, ALL);
   showFilms(data.films);
@@ -154,11 +132,28 @@ try {
     h('li', {}, h('a', { href: safeUrl(l.url), rel: 'me noopener', target: '_blank' }, l.label))));
   $('copyright').textContent = `© ${new Date().getFullYear()} ${data.site.name}`;
 
-  const nav = new IntersectionObserver((es) => es.forEach((e) => {
-    const a = document.querySelector(`header a[href="#${e.target.id}"]`);
-    if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
-  }), { rootMargin: '-50% 0px -50% 0px' });
-  document.querySelectorAll('main section').forEach((s) => nav.observe(s));
+  // The dropdown is the only menu: photo categories first, then the other sections.
+  const names = [...new Set(data.photos.map((p) => p.category).filter(Boolean))].sort();
+  const sections = [['films', 'Films'], ['travel', 'Travel'], ['about', 'About']].filter(([id]) => !$(id).hidden);
+  const pick = $('category');
+  let current = ALL;
+  pick.replaceChildren(
+    h('optgroup', { label: 'Photographs' }, [ALL, ...names].map((n) => h('option', { value: n }, n))),
+    h('optgroup', { label: 'Go to' }, sections.map(([id, label]) => h('option', { value: `#${id}` }, label))));
+  pick.value = ALL;
+  pick.parentElement.hidden = false;
+  pick.onchange = () => {
+    const to = sections.find(([id]) => pick.value === `#${id}`);
+    if (to) {
+      pick.value = current;
+      $(to[0]).scrollIntoView();
+      return;
+    }
+    current = pick.value;
+    showPhotos(data, current);
+    scrollTo(0, 0);
+  };
+
   if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 } catch (err) {
   console.error(err);

@@ -4,42 +4,268 @@
     "about": "I'm Suhas. I photograph, film and ride around Maharashtra, usually starting from Pune.\n\nMost of what you see here was shot on an iPhone 13 and a DJI Osmo Action 4, and edited in Lightroom and DaVinci Resolve. The motorcycle in the travel films is a Honda Hornet 2.0.",
     "opening": "naneghat-alone",
     "links": [
-      { "label": "Instagram", "url": "https://www.instagram.com/suhas_bangale" },
-      { "label": "Films on YouTube", "url": "https://www.youtube.com/@bysuhasbangale" },
-      { "label": "Travel on YouTube", "url": "https://www.youtube.com/@suhasbangale" },
-      { "label": "GitHub", "url": "https://github.com/suhasbangale" }
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/suhas_bangale"
+      },
+      {
+        "label": "Films on YouTube",
+        "url": "https://www.youtube.com/@bysuhasbangale"
+      },
+      {
+        "label": "Travel on YouTube",
+        "url": "https://www.youtube.com/@suhasbangale"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/suhasbangale"
+      }
     ]
   },
   "photos": [
-    { "id": "naneghat-alone", "src": "media/stills/naneghat-alone.jpg", "w": 1280, "h": 544, "tone": "#97c6cf", "title": "Alone in the cloud", "focus": "left", "place": "Naneghat", "category": "Landscape" },
-    { "id": "rain-on-glass", "src": "media/stills/rain-on-glass.jpg", "w": 1280, "h": 720, "tone": "#515758", "title": "Rain on glass", "place": "", "category": "Abstract" },
-    { "id": "waterfall", "src": "media/stills/waterfall.jpg", "w": 400, "h": 720, "tone": "#46505f", "title": "Falling water", "place": "", "category": "Landscape" },
-    { "id": "valley", "src": "media/stills/valley.jpg", "w": 400, "h": 720, "tone": "#678199", "title": "Green mountains", "place": "", "category": "Landscape" },
-    { "id": "lawn", "src": "media/stills/lawn.jpg", "w": 1080, "h": 1920, "tone": "#7fb787", "title": "Monsoon lawn", "place": "Pune", "category": "Everyday" },
-    { "id": "panshet", "src": "media/stills/panshet.jpg", "w": 1100, "h": 720, "tone": "#aa9f92", "title": "Where the road ended", "place": "Panshet Dam", "category": "Landscape" },
-    { "id": "stone-house", "src": "media/stills/stone-house.jpg", "w": 1080, "h": 602, "tone": "#7e9077", "title": "Stone house", "place": "Maharashtra", "category": "Landscape" },
-    { "id": "naneghat-road", "src": "media/stills/naneghat-road.jpg", "w": 1280, "h": 544, "tone": "#89b3a5", "title": "Walking up", "place": "Naneghat", "category": "Landscape" },
-    { "id": "waterline", "src": "media/stills/waterline.jpg", "w": 1280, "h": 720, "tone": "#839476", "title": "Waterline", "place": "", "category": "Abstract" },
-    { "id": "book", "src": "media/stills/book.jpg", "w": 812, "h": 1900, "tone": "#9a7a58", "title": "Turning a page", "place": "", "category": "Everyday" },
-    { "id": "naneghat-mist", "src": "media/stills/naneghat-mist.jpg", "w": 1280, "h": 544, "tone": "#9dc8ca", "title": "Figures in the mist", "place": "Naneghat", "category": "Landscape" },
-    { "id": "fort-window", "src": "media/stills/fort-window.jpg", "w": 1080, "h": 598, "tone": "#887353", "title": "Through the wall", "place": "", "category": "Everyday" }
+    {
+      "id": "naneghat-alone",
+      "src": "media/stills/naneghat-alone.jpg",
+      "w": 1280,
+      "h": 544,
+      "title": "Alone in the cloud",
+      "focus": "left",
+      "place": "Naneghat",
+      "category": "Landscape"
+    },
+    {
+      "id": "rain-on-glass",
+      "src": "media/stills/rain-on-glass.jpg",
+      "w": 1280,
+      "h": 720,
+      "title": "Rain on glass",
+      "place": "",
+      "category": "Abstract"
+    },
+    {
+      "id": "waterfall",
+      "src": "media/stills/waterfall.jpg",
+      "w": 400,
+      "h": 720,
+      "title": "Falling water",
+      "place": "",
+      "category": "Landscape"
+    },
+    {
+      "id": "valley",
+      "src": "media/stills/valley.jpg",
+      "w": 400,
+      "h": 720,
+      "title": "Green mountains",
+      "place": "",
+      "category": "Landscape"
+    },
+    {
+      "id": "lawn",
+      "src": "media/stills/lawn.jpg",
+      "w": 1080,
+      "h": 1920,
+      "title": "Monsoon lawn",
+      "place": "Pune",
+      "category": "Everyday"
+    },
+    {
+      "id": "panshet",
+      "src": "media/stills/panshet.jpg",
+      "w": 1100,
+      "h": 720,
+      "title": "Where the road ended",
+      "place": "Panshet Dam",
+      "category": "Landscape"
+    },
+    {
+      "id": "stone-house",
+      "src": "media/stills/stone-house.jpg",
+      "w": 1080,
+      "h": 602,
+      "title": "Stone house",
+      "place": "Maharashtra",
+      "category": "Landscape"
+    },
+    {
+      "id": "naneghat-road",
+      "src": "media/stills/naneghat-road.jpg",
+      "w": 1280,
+      "h": 544,
+      "title": "Walking up",
+      "place": "Naneghat",
+      "category": "Landscape"
+    },
+    {
+      "id": "waterline",
+      "src": "media/stills/waterline.jpg",
+      "w": 1280,
+      "h": 720,
+      "title": "Waterline",
+      "place": "",
+      "category": "Abstract"
+    },
+    {
+      "id": "book",
+      "src": "media/stills/book.jpg",
+      "w": 812,
+      "h": 1900,
+      "title": "Turning a page",
+      "place": "",
+      "category": "Everyday"
+    },
+    {
+      "id": "naneghat-mist",
+      "src": "media/stills/naneghat-mist.jpg",
+      "w": 1280,
+      "h": 544,
+      "title": "Figures in the mist",
+      "place": "Naneghat",
+      "category": "Landscape"
+    },
+    {
+      "id": "fort-window",
+      "src": "media/stills/fort-window.jpg",
+      "w": 1080,
+      "h": 598,
+      "title": "Through the wall",
+      "place": "",
+      "category": "Everyday"
+    }
   ],
   "films": [
-    { "id": "naneghat-interstellar", "youtube": "fiH3RFD_fd0", "shape": "wide", "title": "Naneghat x Interstellar", "note": "The reverse waterfall in monsoon, set to Hans Zimmer.", "date": "2025-07-13", "cover": "media/stills/naneghat-road.jpg", "tone": "#89b3a5" },
-    { "id": "still-frames", "youtube": "pSTq8P2vuJA", "shape": "wide", "title": "The Art of Still Frames", "note": "Still compositions, shot on an iPhone 13.", "date": "2026-03-16", "cover": "media/stills/rain-on-glass.jpg", "tone": "#515758" },
-    { "id": "silence", "youtube": "U5WqYtOqDpE", "shape": "wide", "title": "Silence isn't empty", "note": "It's full of answers.", "date": "2025-12-15", "cover": "maxres1", "tone": "#2f6f86" },
-    { "id": "beauty-of-maharashtra", "youtube": "pEAtbWD7wVA", "shape": "tall", "title": "The beauty of Maharashtra", "note": "", "date": "2026-04-17", "cover": "media/stills/stone-house.jpg", "tone": "#7e9077" },
-    { "id": "add-more-life", "youtube": "mQXZsBI-AVA", "shape": "tall", "title": "Add more life to your days", "note": "", "date": "2026-02-11", "cover": "media/stills/ridge.jpg", "tone": "#94a29d" },
-    { "id": "weather-in-pune", "youtube": "h2CMuZ88Dj8", "shape": "tall", "title": "Weather in Pune", "note": "", "date": "2025-05-23", "cover": "media/stills/lawn.jpg", "tone": "#7fb787" },
-    { "id": "is-there-a-god", "youtube": "MCEX_GfSmS0", "shape": "tall", "title": "Is There a God?", "note": "", "date": "2024-06-08", "cover": "media/stills/book.jpg", "tone": "#85694c" },
-    { "id": "waterfall-film", "youtube": "4HueJs09PX8", "shape": "tall", "title": "Waterfall", "note": "", "date": "2022-08-19", "cover": "media/stills/waterfall.jpg", "tone": "#46505f" },
-    { "id": "green-mountains", "youtube": "_2wpL71ZeSY", "shape": "tall", "title": "Green mountains timelapse", "note": "", "date": "2022-08-08", "cover": "media/stills/valley.jpg", "tone": "#678199" }
+    {
+      "id": "naneghat-interstellar",
+      "youtube": "fiH3RFD_fd0",
+      "shape": "wide",
+      "title": "Naneghat x Interstellar",
+      "note": "The reverse waterfall in monsoon, set to Hans Zimmer.",
+      "date": "2025-07-13",
+      "cover": "media/stills/naneghat-road.jpg"
+    },
+    {
+      "id": "still-frames",
+      "youtube": "pSTq8P2vuJA",
+      "shape": "wide",
+      "title": "The Art of Still Frames",
+      "note": "Still compositions, shot on an iPhone 13.",
+      "date": "2026-03-16",
+      "cover": "media/stills/rain-on-glass.jpg"
+    },
+    {
+      "id": "silence",
+      "youtube": "U5WqYtOqDpE",
+      "shape": "wide",
+      "title": "Silence isn't empty",
+      "note": "It's full of answers.",
+      "date": "2025-12-15",
+      "cover": "maxres1"
+    },
+    {
+      "id": "beauty-of-maharashtra",
+      "youtube": "pEAtbWD7wVA",
+      "shape": "tall",
+      "title": "The beauty of Maharashtra",
+      "note": "",
+      "date": "2026-04-17",
+      "cover": "media/stills/stone-house.jpg"
+    },
+    {
+      "id": "add-more-life",
+      "youtube": "mQXZsBI-AVA",
+      "shape": "tall",
+      "title": "Add more life to your days",
+      "note": "",
+      "date": "2026-02-11",
+      "cover": "media/stills/ridge.jpg"
+    },
+    {
+      "id": "weather-in-pune",
+      "youtube": "h2CMuZ88Dj8",
+      "shape": "tall",
+      "title": "Weather in Pune",
+      "note": "",
+      "date": "2025-05-23",
+      "cover": "media/stills/lawn.jpg"
+    },
+    {
+      "id": "is-there-a-god",
+      "youtube": "MCEX_GfSmS0",
+      "shape": "tall",
+      "title": "Is There a God?",
+      "note": "",
+      "date": "2024-06-08",
+      "cover": "media/stills/book.jpg"
+    },
+    {
+      "id": "waterfall-film",
+      "youtube": "4HueJs09PX8",
+      "shape": "tall",
+      "title": "Waterfall",
+      "note": "",
+      "date": "2022-08-19",
+      "cover": "media/stills/waterfall.jpg"
+    },
+    {
+      "id": "green-mountains",
+      "youtube": "_2wpL71ZeSY",
+      "shape": "tall",
+      "title": "Green mountains timelapse",
+      "note": "",
+      "date": "2022-08-08",
+      "cover": "media/stills/valley.jpg"
+    }
   ],
   "travels": [
-    { "id": "malhargad", "title": "Malhargad", "place": "45 km from Hinjawadi, Pune", "date": "2026-08-16", "youtube": "BQ0PtHysGME", "cover": "maxres2", "text": "A short bike ride out to the fort, filmed on a DJI Osmo Action 4 and an iPhone 13.", "photos": [], "tone": "#7f8a86" },
-    { "id": "panshet-dam", "title": "Panshet Dam", "place": "Near Pune", "date": "2026-05-03", "youtube": "q30xEE1hI00", "cover": "media/stills/panshet.jpg", "text": "No plan and no expectations. A spontaneous ride past open roads and raw landscape, to a quiet spot where the road literally ends.", "photos": [], "tone": "#aa9f92" },
-    { "id": "buldhana-2", "title": "Pune to Buldhana, part 2", "place": "Maharashtra", "date": "2026-04-05", "youtube": "3jfvHgklvMw", "cover": "maxres3", "text": "The second half of the ride home from Pune to Buldhana.", "photos": [], "tone": "#a8705a" },
-    { "id": "buldhana-1", "title": "Pune to Buldhana, part 1", "place": "Maharashtra", "date": "2026-04-03", "youtube": "bpi-WUaxJWo", "cover": "maxres3", "text": "Leaving Pune for home, on the bike.", "photos": [], "tone": "#2c4a9a" },
-    { "id": "first-ride", "title": "The first motovlog", "place": "", "date": "2025-08-30", "youtube": "3hpfqOZhEGE", "cover": "maxres3", "text": "No fancy edits and no voice-over. Seven minutes of the engine, the road and the wind.", "photos": [], "tone": "#7d8f78" }
+    {
+      "id": "malhargad",
+      "title": "Malhargad",
+      "place": "45 km from Hinjawadi, Pune",
+      "date": "2026-08-16",
+      "youtube": "BQ0PtHysGME",
+      "cover": "maxres2",
+      "text": "A short bike ride out to the fort, filmed on a DJI Osmo Action 4 and an iPhone 13.",
+      "photos": []
+    },
+    {
+      "id": "panshet-dam",
+      "title": "Panshet Dam",
+      "place": "Near Pune",
+      "date": "2026-05-03",
+      "youtube": "q30xEE1hI00",
+      "cover": "media/stills/panshet.jpg",
+      "text": "No plan and no expectations. A spontaneous ride past open roads and raw landscape, to a quiet spot where the road literally ends.",
+      "photos": []
+    },
+    {
+      "id": "buldhana-2",
+      "title": "Pune to Buldhana, part 2",
+      "place": "Maharashtra",
+      "date": "2026-04-05",
+      "youtube": "3jfvHgklvMw",
+      "cover": "maxres3",
+      "text": "The second half of the ride home from Pune to Buldhana.",
+      "photos": []
+    },
+    {
+      "id": "buldhana-1",
+      "title": "Pune to Buldhana, part 1",
+      "place": "Maharashtra",
+      "date": "2026-04-03",
+      "youtube": "bpi-WUaxJWo",
+      "cover": "maxres3",
+      "text": "Leaving Pune for home, on the bike.",
+      "photos": []
+    },
+    {
+      "id": "first-ride",
+      "title": "The first motovlog",
+      "place": "",
+      "date": "2025-08-30",
+      "youtube": "3hpfqOZhEGE",
+      "cover": "maxres3",
+      "text": "No fancy edits and no voice-over. Seven minutes of the engine, the road and the wind.",
+      "photos": []
+    }
   ]
 }

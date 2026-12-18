@@ -8,12 +8,12 @@ li{padding:4px 0}
 label{display:block;font-size:14px;color:var(--soft)}
 input:not([type=checkbox]):not([type=file]),textarea,label select{display:block;width:100%;min-height:44px;margin-top:4px;padding:8px 12px;border:1px solid rgb(255 255 255/.4);border-radius:6px;background:#101112;color:#fff;font-size:16px}
 textarea{line-height:1.55;resize:vertical}
-label select option{background:#18191b}
+label select option{background:#18191a}
 input[type=checkbox]{width:20px;height:20px;margin:0;flex:none;accent-color:#fff}
 .check{display:flex;gap:10px;align-items:center;margin:14px 0;color:#fff}
 .error{color:#ffb4a8;margin-top:12px}
 .box{min-height:40px}
-.solid{background:#fff;color:#18191b}
+.solid{background:#fff;color:#18191a}
 .solid:hover{background:#dcdcdc}
 .quiet{border-color:rgb(255 255 255/.4)}
 
